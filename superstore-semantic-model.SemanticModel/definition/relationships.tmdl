@@ -1,0 +1,16 @@
+relationship AutoDetected_65612aa0-5865-4f18-8ada-2e967e365103
+	fromColumn: Transactions.'Customer ID'
+	toColumn: Customers.'Customer ID'
+
+relationship AutoDetected_a8d33dd7-106a-4d9b-95d5-76a47896aad7
+	fromColumn: Transactions.'Zip Code'
+	toColumn: Locations.'Zip Code'
+
+relationship AutoDetected_03e15df4-3baa-478f-a1d0-d82ea76eece8
+	fromColumn: Transactions.'Order ID'
+	toColumn: Orders.'Order ID'
+
+relationship AutoDetected_39de1531-4a20-4d18-9267-ea4f0ec2ed96
+	fromColumn: Transactions.'Product ID'
+	toColumn: Products.'Product ID'
+

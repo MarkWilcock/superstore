@@ -1,0 +1,48 @@
+table Locations
+	lineageTag: 05c3d8a8-3199-4325-ab04-f0601a0df35e
+
+	column 'Zip Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: f234dcd1-877b-42ae-b806-34133ad90a88
+		summarizeBy: none
+		sourceColumn: Zip Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 5ee3bb6f-8e22-4c71-80b1-68771814e425
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 23d4fbdc-0ecd-4a4d-b860-178d394a1aa7
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: be1b8819-ef2e-4398-858b-baadd6fa69c3
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Locations = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(AzureStorage.BlobContents("https://zomalextrainingstorage.blob.core.windows.net/datasets/misc/superstore-data.xlsx"), null, true),
+				    Locations_Table = Source{[Item="Locations",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Locations_Table,{{"Zip Code", Int64.Type}, {"City", type text}, {"State", type text}, {"Region", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

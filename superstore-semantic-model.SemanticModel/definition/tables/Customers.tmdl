@@ -1,0 +1,39 @@
+table Customers
+	lineageTag: 81bd7401-dd6b-4cc5-a16c-ab8fce90ce3d
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 8fe8ab70-a0cf-480b-bbf4-7d9f4ab97537
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: 8a1d39b5-66a9-41b8-b707-6c11aca5c3c9
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 808ed375-7cb2-4bee-a8e8-3bf117a6d010
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(AzureStorage.BlobContents("https://zomalextrainingstorage.blob.core.windows.net/datasets/misc/superstore-data.xlsx"), null, true),
+				    Customers_Table = Source{[Item="Customers",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Customers_Table,{{"Customer Name", type text}, {"Segment", type text}, {"Customer ID", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

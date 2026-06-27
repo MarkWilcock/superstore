@@ -1,0 +1,47 @@
+table Products
+	lineageTag: a4a6ab6d-9485-45db-a6bb-d9ff212f19c2
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 4bc9f234-822a-49e9-ba00-601d6a9742a5
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: ed60936f-7433-4514-9cad-c59c7a1b1eed
+		summarizeBy: none
+		sourceColumn: Product Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-Category
+		dataType: string
+		lineageTag: 47406262-dcb6-4b04-ad5a-38b69bde6713
+		summarizeBy: none
+		sourceColumn: Sub-Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: e1d656bd-ad4e-4018-bec4-e1d278b4d9cb
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(AzureStorage.BlobContents("https://zomalextrainingstorage.blob.core.windows.net/datasets/misc/superstore-data.xlsx"), null, true),
+				    Products_Table = Source{[Item="Products",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Products_Table,{{"Product ID", type text}, {"Product Name", type text}, {"Sub-Category", type text}, {"Category", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

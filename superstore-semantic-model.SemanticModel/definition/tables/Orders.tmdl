@@ -1,0 +1,53 @@
+table Orders
+	lineageTag: 8368a451-d177-47cb-8920-70ed3b0258ec
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: c0fcbae0-03f2-4195-b8c2-513a6faa00a5
+		summarizeBy: none
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 071bf160-48c6-4f49-bd05-f80b13153c35
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0540dbaf-8b48-453a-9db7-03296bffa418
+		summarizeBy: none
+		sourceColumn: Ship Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Mode'
+		dataType: string
+		lineageTag: 6e2630b3-22ad-41e3-b94e-ced2e2ce12de
+		summarizeBy: none
+		sourceColumn: Ship Mode
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(AzureStorage.BlobContents("https://zomalextrainingstorage.blob.core.windows.net/datasets/misc/superstore-data.xlsx"), null, true),
+				    Orders_Table = Source{[Item="Orders",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Orders_Table,{{"Order ID", type text}, {"Order Date", type date}, {"Ship Date", type date}, {"Ship Mode", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

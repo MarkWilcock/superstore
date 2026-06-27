@@ -1,0 +1,98 @@
+table Transactions
+	lineageTag: fd0cacd9-199b-44f8-98cb-a3645e33be46
+
+	column 'Transaction ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d13759f-d24a-4489-b050-a5612592f28a
+		summarizeBy: count
+		sourceColumn: Transaction ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: 93c98335-c3c2-4ccb-907c-6593865c9576
+		summarizeBy: none
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 979eb7fd-2065-436f-a854-9d8102612ed2
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 25787e10-e17c-4ad1-b150-a1f1951413b1
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Zip Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: fadbcb1f-7ead-4d2d-ae2a-6df620f95e1a
+		summarizeBy: none
+		sourceColumn: Zip Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: double
+		lineageTag: bd9e223f-b90a-47dc-b51b-9fd3bd594017
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e8de72c-5e48-4aed-b379-27bc023e9d69
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profit
+		dataType: double
+		lineageTag: c1f7c807-88c4-4834-ae2d-021035f1d0ab
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Discount
+		dataType: double
+		lineageTag: 59829b27-17e9-48e8-bb0e-51dbcdd8eae4
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Transactions = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(AzureStorage.BlobContents("https://zomalextrainingstorage.blob.core.windows.net/datasets/misc/superstore-data.xlsx"), null, true),
+				    Transactions_Table = Source{[Item="Transactions",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Transactions_Table,{{"Transaction ID", Int64.Type}, {"Order ID", type text}, {"Product ID", type text}, {"Customer ID", type text}, {"Zip Code", Int64.Type}, {"Sales", type number}, {"Quantity", Int64.Type}, {"Profit", type number}, {"Discount", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
