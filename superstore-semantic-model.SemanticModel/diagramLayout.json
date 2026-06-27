@@ -68,14 +68,14 @@
           "nodeIndex": "Transactions",
           "nodeLineageTag": "fd0cacd9-199b-44f8-98cb-a3645e33be46",
           "size": {
-            "height": 296,
+            "height": 428.85714285714283,
             "width": 234
           },
           "zIndex": 0
         }
       ],
       "name": "All tables",
-      "zoomValue": 100,
+      "zoomValue": 70,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

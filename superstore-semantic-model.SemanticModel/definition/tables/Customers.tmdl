@@ -19,9 +19,12 @@ table Customers
 
 	column 'Customer ID'
 		dataType: string
+		isHidden
 		lineageTag: 808ed375-7cb2-4bee-a8e8-3bf117a6d010
 		summarizeBy: none
 		sourceColumn: Customer ID
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

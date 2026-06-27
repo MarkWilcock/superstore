@@ -12,34 +12,46 @@ table Transactions
 
 	column 'Order ID'
 		dataType: string
+		isHidden
 		lineageTag: 93c98335-c3c2-4ccb-907c-6593865c9576
 		summarizeBy: none
 		sourceColumn: Order ID
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column 'Product ID'
 		dataType: string
+		isHidden
 		lineageTag: 979eb7fd-2065-436f-a854-9d8102612ed2
 		summarizeBy: none
 		sourceColumn: Product ID
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column 'Customer ID'
 		dataType: string
+		isHidden
 		lineageTag: 25787e10-e17c-4ad1-b150-a1f1951413b1
 		summarizeBy: none
 		sourceColumn: Customer ID
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column 'Zip Code'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: fadbcb1f-7ead-4d2d-ae2a-6df620f95e1a
 		summarizeBy: none
 		sourceColumn: Zip Code
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

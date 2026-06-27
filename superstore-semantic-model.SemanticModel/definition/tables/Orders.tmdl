@@ -3,9 +3,12 @@ table Orders
 
 	column 'Order ID'
 		dataType: string
+		isHidden
 		lineageTag: c0fcbae0-03f2-4195-b8c2-513a6faa00a5
 		summarizeBy: none
 		sourceColumn: Order ID
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
